@@ -74,12 +74,12 @@ function runElegantCounter(element) {
     const progress = Math.min((time - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 4);
 
-    element.textContent = Math.floor(target * eased).toLocaleString("uk-UA");
+    element.textContent = Math.floor(target * eased).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "uk-UA");
 
     if (progress < 1) {
       requestAnimationFrame(update);
     } else {
-      element.textContent = target.toLocaleString("uk-UA");
+      element.textContent = target.toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "uk-UA");
     }
   }
 
@@ -544,3 +544,14 @@ if (certificateLightbox) {
     }
   });
 }
+
+// Keep an existing section anchor when switching language.
+document.querySelectorAll('.language-switch a').forEach(link => {
+  const syncAnchor = () => {
+    const url = new URL(link.getAttribute('href'), document.baseURI);
+    url.hash = location.hash;
+    link.href = url.href;
+  };
+  syncAnchor();
+  window.addEventListener('hashchange', syncAnchor);
+});
